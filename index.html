@@ -15,6 +15,8 @@
   a.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
   a.btn .ico{font-size:24px;width:32px;text-align:center}
   a.btn small{display:block;font-weight:400;color:#777;font-size:13px;margin-top:2px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120%);background:#222;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:99}
+  .toast.show{transform:translateX(-50%) translateY(0)}
   .download{margin-top:18px;text-align:center;font-size:14px}
   .download a{color:#666}
   .foot{margin-top:24px;font-size:12px;color:#999;text-align:center}
@@ -30,9 +32,9 @@
     <span>Apple Kalender<small>iPhone, iPad, Mac</small></span>
   </a>
 
-  <a class="btn" href="https://calendar.google.com/calendar/render?cid=https%3A%2F%2Fdanielgaiswinkler.com%2Fkalender%2F18plus.ics">
+  <a class="btn" id="gbtn" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">
     <span class="ico">🟢</span>
-    <span>Google Kalender<small>Android &amp; Web</small></span>
+    <span>Google Kalender<small>URL wird kopiert — bei Google nur einfügen + OK</small></span>
   </a>
 
   <p class="download">
@@ -42,5 +44,20 @@
 
   <p class="foot">CVJM Eibelshausen · Jeden 2. Dienstag · 19:30 Uhr</p>
 </div>
+
+<div id="toast" class="toast">URL kopiert — bei Google einfügen (Cmd/Strg+V)</div>
+
+<script>
+  const ICS = 'https://danielgaiswinkler.com/kalender/18plus.ics';
+  document.getElementById('gbtn').addEventListener('click', async (e) => {
+    e.preventDefault();
+    try { await navigator.clipboard.writeText(ICS); }
+    catch (_) { /* clipboard blocked → user pastes manually */ }
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => window.open(e.currentTarget.href, '_blank'), 350);
+    setTimeout(() => t.classList.remove('show'), 4500);
+  });
+</script>
 </body>
 </html>
