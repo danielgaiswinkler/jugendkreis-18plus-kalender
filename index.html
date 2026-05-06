@@ -32,7 +32,7 @@
     <span>Apple Kalender<small>iPhone, iPad, Mac</small></span>
   </a>
 
-  <a class="btn" id="gbtn" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl">
+  <a class="btn" id="gbtn" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">
     <span class="ico">🟢</span>
     <span>Google Kalender<small>URL wird kopiert — bei Google nur einfügen + OK</small></span>
   </a>
@@ -49,13 +49,16 @@
 
 <script>
   const ICS = 'https://danielgaiswinkler.com/kalender/18plus.ics';
-  document.getElementById('gbtn').addEventListener('click', async (e) => {
-    e.preventDefault();
-    try { await navigator.clipboard.writeText(ICS); }
-    catch (_) { /* clipboard blocked → user pastes manually */ }
+  document.getElementById('gbtn').addEventListener('click', (e) => {
+    // Open the new tab SYNCHRONOUSLY so the browser counts it as a user gesture
+    // (popup blockers reject window.open after any await / async hop).
+    // Default <a target=_blank> behavior already does this — we just keep it,
+    // and fire the clipboard copy + toast as a side effect.
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(ICS).catch(() => {});
+    }
     const t = document.getElementById('toast');
     t.classList.add('show');
-    setTimeout(() => window.open(e.currentTarget.href, '_blank'), 350);
     setTimeout(() => t.classList.remove('show'), 4500);
   });
 </script>
